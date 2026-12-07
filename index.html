@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Listing in IPO | IPO Market Overview, GMP &amp; Listing Performance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <a href="index.html" class="logo">Listing in IPO</a>
+
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#overview">Overview</a>
+        <a href="#open-ipos">Open IPOs</a>
+        <a href="#upcoming-ipos">Upcoming</a>
+        <a href="#gmp-section">GMP</a>
+        <a href="#performance-section">Performance</a>
+      </div>
+
+      <a href="#ipo-explorer" class="btn btn-lime nav-cta">Explore IPOs</a>
+    </nav>
+
+    <!-- Hero Section with Auto Slider -->
+    <header class="hero" id="overview">
+      <div class="hero-text">
+        <div class="badge">
+          IPO Information Portal &bull; Market Tracker
+        </div>
+
+        <h1>
+          Smart <span class="highlight">Listing in IPO</span> Tracker
+          <span class="sparkle">&#10022;</span>
+        </h1>
+
+        <p class="hero-desc">
+          Track open, upcoming, closed, and recently listed IPOs in one place. Compare Grey Market Premiums (GMP),
+          subscription figures, and listing day gains.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#ipo-explorer" class="btn btn-dark">Browse All IPOs</a>
+          <a href="#gmp-section" class="btn btn-outline">View GMP Watch</a>
+        </div>
+      </div>
+
+      <!-- Hero Auto Slider -->
+      <div class="hero-slider" id="heroSlider" aria-label="Featured IPO market highlights">
+        <div class="slider-track" id="sliderTrack">
+          <div class="slide">
+            <img src="images/hero-trading-1.svg" alt="Candlestick trading chart showing IPO index growth">
+            <div class="slide-caption">
+              <span class="slide-tag">Market Pulse</span>
+              <h3>Mainboard &amp; SME IPO Momentum</h3>
+              <p>Track price bands, issue sizes, and live subscription trends.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <img src="images/hero-trading-2.svg" alt="Mobile trading interface with IPO subscription bars">
+            <div class="slide-caption">
+              <span class="slide-tag">Live Bidding</span>
+              <h3>QIB, NII &amp; Retail Subscription</h3>
+              <p>Monitor category-wise demand before the issue window closes.</p>
+            </div>
+          </div>
+
+          <div class="slide">
+            <img src="images/hero-trading-3.svg" alt="IPO GMP and issue versus listing performance visual">
+            <div class="slide-caption">
+              <span class="slide-tag">Listing Day</span>
+              <h3>GMP Signals &amp; Listing Gains</h3>
+              <p>Compare issue price against debut price and percentage returns.</p>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="slider-arrow prev" id="prevSlide" aria-label="Previous slide">&#8592;</button>
+        <button type="button" class="slider-arrow next" id="nextSlide" aria-label="Next slide">&#8594;</button>
+
+        <div class="slider-dots" id="sliderDots" role="tablist" aria-label="Slide selector">
+          <button type="button" class="slider-dot active" data-slide="0" aria-label="Slide 1"></button>
+          <button type="button" class="slider-dot" data-slide="1" aria-label="Slide 2"></button>
+          <button type="button" class="slider-dot" data-slide="2" aria-label="Slide 3"></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- IPO Market Overview -->
+    <section class="overview-section" aria-label="IPO market summary">
+      <div class="section-head">
+        <h2>Market <span class="highlight">Snapshot</span></h2>
+        <span class="section-note">Live Market Overview &bull; NSE &amp; BSE</span>
+      </div>
+
+      <div class="market-overview-grid" id="summaryCards">
+        <!-- Populated by app.js -->
+      </div>
+    </section>
+
+    <!-- Search & Filters -->
+    <section class="explorer-controls" id="ipo-explorer">
+      <div class="controls-top">
+        <div>
+          <h2>Explore <span class="highlight">IPOs</span></h2>
+          <p class="muted-text">Search by company name, ticker, or sector, and filter by status or board.</p>
+        </div>
+        <div class="search-wrap">
+          <input type="search" id="searchInput" placeholder="Search company (e.g. ApexGrid, Zenith)..."
+            aria-label="Search IPO by company name">
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="status-pills" id="statusFilters" role="group" aria-label="Filter IPOs by status">
+          <button type="button" class="pill active" data-status="all">All IPOs</button>
+          <button type="button" class="pill" data-status="open">Current / Open</button>
+          <button type="button" class="pill" data-status="upcoming">Upcoming</button>
+          <button type="button" class="pill" data-status="closed">Closed</button>
+          <button type="button" class="pill" data-status="listed">Recently Listed</button>
+        </div>
+
+        <div class="board-select-wrap">
+          <label for="boardFilter">Board:</label>
+          <select id="boardFilter" aria-label="Filter by IPO board">
+            <option value="all">All Boards</option>
+            <option value="Mainboard">Mainboard</option>
+            <option value="SME">SME</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filtered View (shown when user searches or filters) -->
+    <section class="ipo-section hidden" id="filteredSection">
+      <div class="section-head">
+        <h2 id="filteredHeading">Matching IPOs</h2>
+        <button type="button" class="btn btn-outline btn-sm" id="resetFiltersBtn">Reset Filters</button>
+      </div>
+      <div class="listed-grid" id="filteredGrid"></div>
+      <div class="empty-state hidden" id="emptyState">
+        <h3>No matching IPOs found</h3>
+        <p>Try clearing your search text or switching back to All IPOs.</p>
+      </div>
+    </section>
+
+    <!-- Categorized IPO Sections (Default View) -->
+    <div id="categorizedSections">
+
+      <!-- Current / Open IPOs -->
+      <section class="ipo-section portal-band" id="open-ipos">
+        <div class="band-header">
+          <div>
+            <span class="band-kicker"><i class="ri-radio-button-line"></i> Live Subscription Window</span>
+            <h2>Current / Open <span class="highlight">IPOs</span></h2>
+            <p class="muted-text">Companies currently open for retail, NII, and institutional bidding.</p>
+          </div>
+          <button type="button" class="btn btn-outline-pill js-filter-jump" data-jump-status="open">View All Open IPOs
+            <i class="ri-arrow-right-line"></i></button>
+        </div>
+        <div class="listed-grid" id="openGrid"></div>
+      </section>
+
+      <!-- Upcoming IPOs -->
+      <section class="ipo-section portal-band" id="upcoming-ipos">
+        <div class="band-header">
+          <div>
+            <span class="band-kicker"><i class="ri-calendar-event-fill"></i> Opening Soon</span>
+            <h2>Upcoming <span class="highlight">IPOs</span></h2>
+            <p class="muted-text">Approved public issues scheduled to open for subscription next.</p>
+          </div>
+          <button type="button" class="btn btn-outline-pill js-filter-jump" data-jump-status="upcoming">View All
+            Upcoming IPOs <i class="ri-arrow-right-line"></i></button>
+        </div>
+        <div class="listed-grid" id="upcomingGrid"></div>
+      </section>
+
+      <!-- Closed IPOs -->
+      <section class="ipo-section portal-band" id="closed-ipos">
+        <div class="band-header">
+          <div>
+            <span class="band-kicker"><i class="ri-time-fill"></i> Allotment &amp; Listing Stage</span>
+            <h2>Closed <span class="highlight">IPOs</span></h2>
+            <p class="muted-text">Issues whose bidding window ended and are awaiting share allotment or debut.</p>
+          </div>
+          <button type="button" class="btn btn-outline-pill js-filter-jump" data-jump-status="closed">View All Closed
+            IPOs <i class="ri-arrow-right-line"></i></button>
+        </div>
+        <div class="listed-grid" id="closedGrid"></div>
+      </section>
+
+      <!-- Recently Listed IPOs -->
+      <section class="ipo-section portal-band" id="listed-ipos">
+        <div class="band-header">
+          <div>
+            <span class="band-kicker"><i class="ri-line-chart-fill"></i> Latest Market Updates</span>
+            <h2>Recently Listed <span class="highlight">IPOs</span></h2>
+            <p class="muted-text">Explore the latest IPOs that have been listed on the stock exchange.</p>
+          </div>
+          <button type="button" class="btn btn-outline-pill js-filter-jump" data-jump-status="listed">View All Listed
+            IPOs <i class="ri-arrow-right-line"></i></button>
+        </div>
+        <div class="listed-grid" id="listedGrid"></div>
+      </section>
+
+    </div>
+
+    <!-- IPO GMP Section -->
+    <section class="table-section" id="gmp-section">
+      <div class="section-head">
+        <h2>IPO <span class="highlight">GMP Watch</span></h2>
+        <span class="section-note">Estimated Grey Market Premium (GMP)</span>
+      </div>
+
+      <div class="table-card">
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Board</th>
+                <th>Status</th>
+                <th>Issue Price</th>
+                <th>IPO GMP</th>
+                <th>Est. Listing</th>
+                <th>Est. Gain</th>
+                <th>Trend</th>
+              </tr>
+            </thead>
+            <tbody id="gmpTableBody">
+              <!-- Populated by app.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Listing Performance Section -->
+    <section class="performance-section" id="performance-section">
+      <div class="performance-banner">
+        <div class="perf-header">
+          <div>
+            <span class="perf-kicker">Issue Price vs Listing Price</span>
+            <h2>Listing <span>Performance</span></h2>
+            <p class="perf-desc">
+              Compare IPO issue prices with debut listing prices and net gain or loss on listing day.
+            </p>
+          </div>
+          <div class="perf-stats" id="perfStats">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+
+        <div class="perf-cards" id="perfCards">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-brand">
+        <span class="logo">Listing in IPO</span>
+        <p>Listing in IPO — Mainboard &amp; SME IPO Tracker, GMP Watch, and Listing Performance Portal.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#overview">Overview</a>
+        <a href="#open-ipos">Open IPOs</a>
+        <a href="#upcoming-ipos">Upcoming</a>
+        <a href="#gmp-section">GMP</a>
+        <a href="#performance-section">Performance</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="data.js"></script>
+  <script src="common.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>

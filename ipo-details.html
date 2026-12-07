@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPO Details | Listing in IPO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <a href="index.html" class="logo">Listing in IPO</a>
+
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="index.html#overview">Overview</a>
+        <a href="index.html#open-ipos">Open IPOs</a>
+        <a href="index.html#upcoming-ipos">Upcoming</a>
+        <a href="index.html#gmp-section">GMP</a>
+        <a href="index.html#performance-section">Performance</a>
+      </div>
+
+      <a href="index.html#ipo-explorer" class="btn btn-lime nav-cta">All IPOs</a>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="index.html">&larr; Back to Listing in IPO</a>
+      <span id="breadcrumbName">IPO Details</span>
+    </div>
+
+    <!-- Main IPO Details Container -->
+    <main id="detailsContent">
+      <!-- Populated dynamically by details.js -->
+    </main>
+
+    <!-- Other IPOs Strip -->
+    <section class="ipo-section" id="otherIposSection">
+      <div class="section-head">
+        <h2>More <span class="highlight">IPOs to Explore</span></h2>
+        <a href="index.html#ipo-explorer" class="btn btn-outline btn-sm">View All</a>
+      </div>
+      <div class="ipo-grid" id="relatedGrid"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-brand">
+        <span class="logo">Listing in IPO</span>
+        <p>Listing in IPO — Mainboard &amp; SME IPO Tracker, GMP Watch, and Listing Performance Portal.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html#overview">Overview</a>
+        <a href="index.html#open-ipos">Open IPOs</a>
+        <a href="index.html#gmp-section">GMP</a>
+        <a href="index.html#performance-section">Performance</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="data.js"></script>
+  <script src="common.js"></script>
+  <script src="details.js"></script>
+</body>
+</html>
